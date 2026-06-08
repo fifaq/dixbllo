@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>about_me</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    
+    <style>
+        @font-face {
+            font-family: 'Granix-Demo';
+            src: url('Granix-Demo.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Granix-Demo', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            
+            background-image: url('fon.jpg');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover; 
+            background-attachment: fixed; 
+            
+            filter: blur(6px);
+            transform: scale(1.01);
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0.8);
+            }
+            60% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card-container {
+            width: 520px;
+            height: 290px;
+            perspective: 1200px;
+            animation: fadeInUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            
+            pointer-events: none;
+        }
+
+        .card-container.is-ready {
+            pointer-events: auto;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+            cursor: pointer;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 0 8px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .card.is-moving {
+            transition: none !important;
+        }
+
+        .card-face {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform-style: preserve-3d;
+            border-radius: 16px;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            background-color: #ffffff;
+        }
+
+        .card-front {
+            background-image: url('front.png');
+            z-index: 2;
+            transform: rotateY(0deg);
+        }
+
+        .brand-link {
+            font-family: 'Granix-Demo', sans-serif;
+            text-decoration: none;
+            text-transform: lowercase;
+            letter-spacing: 2px;
+            color: #2A2929;
+            background: transparent;
+            position: absolute;
+            top: 54%;
+            left: 51%;
+            transform: translate(-50%, -50%) translateZ(1px);
+            font-size: 70px;
+            white-space: nowrap;
+            display: inline-block;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .brand-link:hover {
+            opacity: 0.7;
+            transform: translate(-50%, -50%) scale(1.03) translateZ(1px);
+        }
+
+        .card-back {
+            background-image: url('back.png');
+            transform: rotateY(180deg);
+            z-index: 1;
+        }
+
+        .social-group {
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%) translateZ(1px);
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            width: 200px;
+        }
+
+        .social-link {
+            font-family: 'Granix-Demo', sans-serif;
+            font-size: 16px;
+            color: #2A2929;
+            text-decoration: none;
+            text-transform: lowercase;
+            letter-spacing: 1px;
+            transition: opacity 0.3s ease;
+            background: transparent;
+            padding: 8px 0;
+            width: 100%;
+            
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+        }
+
+        .social-link:hover {
+            opacity: 0.7;
+        }
+
+        .social-icon {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+            display: block;
+        }
+
+        @media (max-width: 560px) {
+            .card-container {
+                width: 90vw;
+                height: calc(90vw * (290 / 520)); 
+            }
+
+            .card {
+                border-radius: 12px;
+            }
+
+            .card-face {
+                border-radius: 12px;
+            }
+
+            .brand-link {
+                font-size: 12vw;
+                letter-spacing: 1px;
+            }
+
+            .social-group {
+                right: 5vw;
+                width: 38vw;
+                gap: 0px;
+            }
+
+            .social-link {
+                font-size: 3.2vw;
+                padding: 4px 0;
+                gap: 2vw;
+            }
+
+            .social-icon {
+                width: 5vw;
+                height: 5vw;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container" id="cardContainer">
+        <div class="card" id="card">
+            <div class="card-face card-front">
+                <a href="https://youtu.be/PkT0PJwy8mI?si=660bN4dqKIxbZGXr" class="brand-link" id="brandLink">dixbllo</a>
+            </div>
+            
+            <div class="card-face card-back">
+                <div class="social-group">
+                    <a href="https://steamcommunity.com/profiles/76561199197978867" class="social-link" target="_blank">
+                        <img src="steam.png" alt="Steam" class="social-icon">
+                        <span>steam</span>
+                    </a>
+                    <a href="https://discord.com/users/659390364167176203" class="social-link" target="_blank">
+                        <img src="discord.png" alt="Discord" class="social-icon">
+                        <span>Discord</span>
+                    </a>
+                    <a href="https://t.me/dixbllo" class="social-link" target="_blank">
+                        <img src="tg.png" alt="Telegram" class="social-icon">
+                        <span>Telegram</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById('card');
+        const container = document.getElementById('cardContainer');
+
+        let isFlipped = false;
+        let isAnimating = false;
+        let isMoving = false;
+        let lastX = 0;
+        let lastY = 0;
+        let flipDirection = 1;
+        const DEAD_ZONE = 2;
+
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+        container.addEventListener('animationend', () => {
+            container.classList.add('is-ready');
+            if (isMobile) {
+                initGyroscope();
+            }
+        });
+
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('.social-link') || e.target.id === 'brandLink' || isAnimating) return;
+            
+            isAnimating = true;
+            isFlipped = !isFlipped;
+            
+            const rect = card.getBoundingClientRect();
+            const centerX = rect.width / 2;
+            
+            const clientX = e.clientX; 
+            const clickX = clientX - rect.left;
+
+            const isRightSide = clickX > centerX;
+            flipDirection = isRightSide ? 1 : -1;
+            
+            card.classList.remove('is-moving');
+            
+            if (isFlipped) {
+                card.style.transform = `rotateY(${180 * flipDirection}deg)`;
+            } else {
+                card.style.transform = 'rotateY(0deg)';
+            }
+
+            setTimeout(() => {
+                isAnimating = false;
+            }, 600);
+        });
+
+        if (!isMobile) {
+            container.addEventListener('mousemove', (e) => {
+                if (isAnimating) return;
+
+                const rect = container.getBoundingClientRect();
+                const x = e.clientX - rect.left - (rect.width / 2);
+                const y = e.clientY - rect.top - (rect.height / 2);
+                
+                const distance = Math.sqrt(x * x + y * y);
+                if (distance < DEAD_ZONE && !isMoving) return;
+
+                if (!isMoving) {
+                    isMoving = true;
+                }
+
+                if (!card.classList.contains('is-moving')) {
+                    card.classList.add('is-moving');
+                }
+
+                lastX = x;
+                lastY = y;
+                
+                const rotateXValue = -(y / rect.height) * 15;
+                const rotateYValue = (x / rect.width) * 15;
+
+                if (isFlipped) {
+                    card.style.transform = `rotateX(${rotateXValue}deg) rotateY(${180 * flipDirection + rotateYValue}deg)`;
+                } else {
+                    card.style.transform = `rotateX(${rotateXValue}deg) rotateY(${rotateYValue}deg)`;
+                }
+                
+                const shadowX = (x / rect.width) * 20;
+                const shadowY = (y / rect.height) * 20;
+                card.style.boxShadow = `${shadowX}px ${shadowY}px 35px rgba(0, 0, 0, 0.15)`;
+            });
+
+            container.addEventListener('mouseleave', () => {
+                if (isAnimating) return;
+                
+                isMoving = false;
+                card.classList.remove('is-moving');
+                
+                if (isFlipped) {
+                    card.style.transform = `rotateY(${180 * flipDirection}deg)`;
+                } else {
+                    card.style.transform = 'rotateY(0deg)';
+                }
+                card.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.12), 0 8px 20px rgba(0, 0, 0, 0.06)';
+            });
+        }
+
+        function initGyroscope() {
+            const handleOrientation = (e) => {
+                if (isAnimating) return;
+
+                let tiltX = e.gamma; 
+                let tiltY = e.beta; 
+
+                if (tiltX > 20) tiltX = 20;
+                if (tiltX < -20) tiltX = -20;
+                if (tiltY > 30) tiltY = 30;
+                if (tiltY < -10) tiltY = -10;
+
+                const rotateYValue = (tiltX / 20) * 12;
+                const rotateXValue = -((tiltY - 10) / 20) * 12;
+
+                if (!card.classList.contains('is-moving')) {
+                    card.classList.add('is-moving');
+                }
+
+                if (isFlipped) {
+                    card.style.transform = `rotateX(${rotateXValue}deg) rotateY(${180 * flipDirection + rotateYValue}deg)`;
+                } else {
+                    card.style.transform = `rotateX(${rotateXValue}deg) rotateY(${rotateYValue}deg)`;
+                }
+
+                const shadowX = (tiltX / 20) * 15;
+                const shadowY = ((tiltY - 10) / 20) * 15;
+                card.style.boxShadow = `${shadowX}px ${shadowY}px 30px rgba(0, 0, 0, 0.18)`;
+            };
+
+            if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                const btn = document.createElement('div');
+                btn.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;background:transparent;';
+                document.body.appendChild(btn);
+
+                btn.addEventListener('click', () => {
+                    DeviceOrientationEvent.requestPermission()
+                        .then(response => {
+                            if (response === 'granted') {
+                                window.addEventListener('deviceorientation', handleOrientation);
+                            }
+                            btn.remove();
+                        })
+                        .catch(() => {
+                            btn.remove();
+                        });
+                });
+            } else {
+                window.addEventListener('deviceorientation', handleOrientation);
+            }
+        }
+    </script>
+</body>
+</html>
